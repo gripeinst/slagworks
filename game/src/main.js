@@ -233,18 +233,28 @@ function drawBall(ctx, ball) {
     ctx.fill();
   }
   if (!ball.live) return;
+  // a ball waiting on the plunger gets a slow brass ring, so it is never lost in the dark lane
+  if (ball.mode === 'free' && ball.x > LANE.x0 && Math.abs(ball.vy) < 40 && ball.y > LANE.floor - 120) {
+    const pulse = 0.45 + Math.sin(game.time * 3.2) * 0.25;
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, BALL.r + 6, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(240,196,120,${pulse})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
   // shadow on the bed
   ctx.beginPath();
   ctx.ellipse(ball.x + 3, ball.y + 7, BALL.r * 0.95, BALL.r * 0.55, 0, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(0,0,0,0.5)';
   ctx.fill();
   // the heat it catches from the table
-  const halo = ctx.createRadialGradient(ball.x, ball.y, BALL.r * 0.6, ball.x, ball.y, BALL.r * 2.2);
-  halo.addColorStop(0, 'rgba(255,180,110,0.18)');
-  halo.addColorStop(1, 'rgba(255,180,110,0)');
+  const halo = ctx.createRadialGradient(ball.x, ball.y, BALL.r * 0.5, ball.x, ball.y, BALL.r * 3);
+  halo.addColorStop(0, 'rgba(255,200,140,0.34)');
+  halo.addColorStop(0.45, 'rgba(255,160,90,0.14)');
+  halo.addColorStop(1, 'rgba(255,160,90,0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
-  ctx.arc(ball.x, ball.y, BALL.r * 2.2, 0, Math.PI * 2);
+  ctx.arc(ball.x, ball.y, BALL.r * 3, 0, Math.PI * 2);
   ctx.fill();
   // chrome ball with a white-hot reflection
   const g = ctx.createRadialGradient(ball.x - 3.4, ball.y - 4.2, 0.6, ball.x, ball.y, BALL.r);
@@ -257,8 +267,8 @@ function drawBall(ctx, ball) {
   ctx.arc(ball.x, ball.y, BALL.r, 0, Math.PI * 2);
   ctx.fillStyle = g;
   ctx.fill();
-  ctx.strokeStyle = 'rgba(226,236,246,0.55)';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(255,252,244,0.85)';
+  ctx.lineWidth = 1.4;
   ctx.stroke();
   // the furnace's reflection, low on the ball
   ctx.beginPath();

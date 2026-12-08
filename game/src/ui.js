@@ -196,10 +196,10 @@ export function drawLeftPanel(ctx, game) {
   ctx.font = `600 15px ${SANS}`;
   ctx.textBaseline = 'middle';
   ctx.fillStyle = 'rgba(233,228,214,0.72)';
-  ctx.fillText('← →   FLIPPERS', 54, 612);
-  ctx.fillText('SPACE  PULL PLUNGER', 54, 634);
-  ctx.fillText('CLICK  FLIP OR PULL', 54, 656);
-  ctx.fillText('R      CLOCK IN AGAIN', 54, 678);
+  ctx.fillText('← →   FLIPPERS', 54, 604);
+  ctx.fillText('SPACE  PULL PLUNGER', 54, 626);
+  ctx.fillText('CLICK  FLIP OR PULL', 54, 648);
+  ctx.fillText('R      CLOCK IN AGAIN', 54, 670);
   ctx.restore();
 }
 

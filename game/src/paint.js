@@ -73,105 +73,6 @@ function grain(ctx, rng, x0, y0, w, h, count, alpha) {
   ctx.restore();
 }
 
-/** A painted window into the cast house: a ladle pouring into a mold, sparks off the stream. */
-function castHouse(ctx, x, y, w, h) {
-  ctx.save();
-  // the window frame
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, 8);
-  ctx.fillStyle = '#0a0c0e';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(201,151,63,0.45)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.roundRect(x + 4, y + 4, w - 8, h - 8, 6);
-  ctx.clip();
-
-  // the shop floor: hot at the left, soot to the right
-  const floor = ctx.createLinearGradient(x, y, x + w, y + h);
-  floor.addColorStop(0, '#2a1608');
-  floor.addColorStop(0.42, '#14171b');
-  floor.addColorStop(1, '#0a0c0e');
-  ctx.fillStyle = floor;
-  ctx.fillRect(x, y, w, h);
-
-  // furnace mouth, left
-  const mouth = ctx.createRadialGradient(x + 56, y + 86, 4, x + 56, y + 86, 62);
-  mouth.addColorStop(0, 'rgba(255,233,201,0.95)');
-  mouth.addColorStop(0.35, 'rgba(255,122,47,0.75)');
-  mouth.addColorStop(1, 'rgba(255,90,20,0)');
-  ctx.fillStyle = mouth;
-  ctx.fillRect(x, y + 24, 150, 110);
-  ctx.beginPath();
-  ctx.moveTo(x + 24, y + h - 12);
-  ctx.lineTo(x + 24, y + 74);
-  ctx.quadraticCurveTo(x + 56, y + 46, x + 88, y + 74);
-  ctx.lineTo(x + 88, y + h - 12);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(8,9,11,0.86)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255,140,60,0.5)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // the ladle, tipping at the right
-  ctx.beginPath();
-  ctx.moveTo(x + w - 96, y + 30);
-  ctx.lineTo(x + w - 26, y + 40);
-  ctx.lineTo(x + w - 34, y + 74);
-  ctx.quadraticCurveTo(x + w - 62, y + 84, x + w - 92, y + 66);
-  ctx.closePath();
-  ctx.fillStyle = '#1b2026';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(150,163,178,0.4)';
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
-  // the pour
-  const pour = ctx.createLinearGradient(0, y + 40, 0, y + h);
-  pour.addColorStop(0, 'rgba(255,244,214,0.95)');
-  pour.addColorStop(0.4, 'rgba(255,170,80,0.85)');
-  pour.addColorStop(1, 'rgba(255,110,40,0.15)');
-  ctx.beginPath();
-  ctx.moveTo(x + w - 62, y + 62);
-  ctx.lineTo(x + w - 54, y + 62);
-  ctx.lineTo(x + w - 46, y + h - 10);
-  ctx.lineTo(x + w - 58, y + h - 10);
-  ctx.closePath();
-  ctx.fillStyle = pour;
-  ctx.fill();
-  // the pool it lands in
-  const pool = ctx.createRadialGradient(x + w - 52, y + h - 12, 2, x + w - 52, y + h - 12, 46);
-  pool.addColorStop(0, 'rgba(255,240,205,0.95)');
-  pool.addColorStop(0.4, 'rgba(255,140,60,0.6)');
-  pool.addColorStop(1, 'rgba(255,90,20,0)');
-  ctx.fillStyle = pool;
-  ctx.beginPath();
-  ctx.ellipse(x + w - 52, y + h - 10, 52, 20, 0, 0, TAU);
-  ctx.fill();
-
-  // sparks off the stream
-  for (let i = 0; i < 22; i += 1) {
-    const r = Math.sin(i * 12.9898) * 0.5 + 0.5;
-    const a = (i * 2.399) % TAU;
-    const d = 12 + r * 44;
-    ctx.beginPath();
-    ctx.arc(x + w - 56 + Math.cos(a) * d, y + h - 24 + Math.sin(a) * d * 0.6, 0.9 + r * 1.3, 0, TAU);
-    ctx.fillStyle = `rgba(255,${180 + Math.floor(r * 60)},${120 + Math.floor(r * 80)},${0.25 + r * 0.5})`;
-    ctx.fill();
-  }
-  ctx.restore();
-
-  ctx.save();
-  ctx.font = '600 11px "Bahnschrift", "Arial Narrow", sans-serif';
-  ctx.letterSpacing = '2.5px';
-  ctx.fillStyle = 'rgba(233,228,214,0.35)';
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('TAPPING FLOOR', x + 2, y + h + 12);
-  ctx.restore();
-}
-
 /** Heat haze rising from the two lower corners; a slow, soft, orange bloom. */
 function heatHaze(ctx, x, y, w, h, strength) {
   const g = ctx.createRadialGradient(x, y, 10, x, y, w);
@@ -315,6 +216,53 @@ export function paintTable(ctx, rng) {
   arrow(404, 620, 0.2);
   arrow(876, 380, -0.12);
 
+  // the works' own marks on the empty left of the bed: a stencilled furnace number, hazard
+  // tape along the seam and a run of rivets, so the steel never reads as an empty panel
+  ctx.save();
+  ctx.translate(452, 352);
+  ctx.rotate(-0.06);
+  ctx.font = '800 150px "Bahnschrift", "Arial Narrow", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(201,151,63,0.06)';
+  ctx.fillText('4', 0, 0);
+  ctx.restore();
+
+  ctx.save();
+  for (let i = 0; i < 9; i += 1) {
+    const y = 286 + i * 22;
+    ctx.beginPath();
+    ctx.moveTo(384, y);
+    ctx.lineTo(400, y + 12);
+    ctx.lineTo(404, y + 12);
+    ctx.lineTo(388, y);
+    ctx.closePath();
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,122,47,0.10)' : 'rgba(0,0,0,0.35)';
+    ctx.fill();
+  }
+  ctx.restore();
+
+  ctx.save();
+  for (let i = 0; i < 7; i += 1) {
+    const y = 470 + i * 26;
+    ctx.beginPath();
+    ctx.arc(392, y, 2.1, 0, TAU);
+    ctx.fillStyle = 'rgba(180,192,206,0.22)';
+    ctx.fill();
+  }
+  for (let i = 0; i < 5; i += 1) {
+    ctx.beginPath();
+    ctx.arc(888, 330 + i * 30, 2.1, 0, TAU);
+    ctx.fillStyle = 'rgba(180,192,206,0.18)';
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // a painted run of chevrons up the left lane, pointing at the ladle ramp
+  for (let i = 0; i < 3; i += 1) {
+    arrow(430 + i * 16, 470 - i * 26, -0.5);
+  }
+
   // the orbit rail: the lane's track over the top of the arc, painted so the launch path reads
   ctx.save();
   ctx.beginPath();
@@ -409,8 +357,8 @@ export function paintTable(ctx, rng) {
   ctx.letterSpacing = '4px';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(255,90,60,0.75)';
-  ctx.fillText('DRAIN', 640, 656);
+  ctx.fillStyle = 'rgba(255,90,60,0.8)';
+  ctx.fillText('DRAIN', 640, 684);
   ctx.restore();
 
   // shooter lane bed and the plunger's tube
@@ -454,9 +402,6 @@ export function paintTable(ctx, rng) {
   ctx.fillRect(PLAY.x0, PLAY.y0, 520, 660);
   ctx.restore();
 
-  // ---- the mill at the bottom of the score panel
-  castHouse(ctx, 52, 462, 286, 118);
-
   // ---- shared static panel text (labels that never change)
   ctx.save();
   ctx.textBaseline = 'middle';
@@ -487,9 +432,8 @@ export function paintTable(ctx, rng) {
     ['LADLE RAMP', '2,500'],
     ['SAUCER', '1,000'],
     ['FLYWHEEL', '100/REV'],
-    ['3 SAUCER HITS', 'TAP OUT'],
   ];
-  let ry = 594;
+  let ry = 598;
   for (const [a, b] of rows) {
     ctx.fillStyle = 'rgba(233,228,214,0.55)';
     ctx.fillText(a, 948, ry);
@@ -497,7 +441,7 @@ export function paintTable(ctx, rng) {
     ctx.fillStyle = 'rgba(232,194,122,0.85)';
     ctx.fillText(b, 1222, ry);
     ctx.textAlign = 'left';
-    ry += 21;
+    ry += 20;
   }
   ctx.restore();
 }
