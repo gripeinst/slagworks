@@ -121,15 +121,15 @@ export function drawLeftPanel(ctx, game) {
   ctx.restore();
 
   // score
-  label(ctx, 'SCORE', 58, 248, 13, 'rgba(233,228,214,0.5)', 'left', 3);
+  label(ctx, 'SCORE', 58, 244, 14, 'rgba(233,228,214,0.6)', 'left', 3);
   ctx.save();
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.font = `700 44px ${MONO}`;
-  ctx.fillStyle = game.score > 0 ? '#fff3d8' : 'rgba(255,243,216,0.55)';
-  ctx.shadowColor = 'rgba(255,180,90,0.35)';
-  ctx.shadowBlur = 12;
-  ctx.fillText(fmt(game.score), 54, 296);
+  ctx.font = `700 52px ${MONO}`;
+  ctx.fillStyle = '#fff8e8';
+  ctx.shadowColor = 'rgba(255,170,80,0.55)';
+  ctx.shadowBlur = 16;
+  ctx.fillText(fmt(game.score), 52, 296);
   ctx.restore();
 
   // a rule under the score

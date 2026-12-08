@@ -14,13 +14,13 @@ export const ARC = { cx: 640, cy: 290, r: 260 };
 export const LANE = { x0: 858, x1: 900, top: 262, floor: 618, rest: 606, plungerX: 879 };
 
 /** Ball constants: radius, the table's tilt (gravity down the screen) and its speed limits. */
-export const BALL = { r: 10, gravity: 1500, drag: 0.9994, maxSpeed: 2300 };
+export const BALL = { r: 11, gravity: 1500, drag: 0.9994, maxSpeed: 2300 };
 
 /** Three crucible bumpers in the upper third. */
 export const BUMPERS = [
-  { x: 560, y: 250, r: 33 },
-  { x: 720, y: 250, r: 33 },
-  { x: 640, y: 344, r: 33 },
+  { x: 560, y: 250, r: 35 },
+  { x: 720, y: 250, r: 35 },
+  { x: 640, y: 344, r: 35 },
 ];
 
 /** Five brass ingot drop targets on the centre line, under the crucibles. */

@@ -449,42 +449,74 @@ export function drawRamps(ctx, devices, game, t) {
   for (const side of ['left', 'right']) {
     const ramp = RAMPS[side];
     const glow = devices.rampGlow[side];
+    const lit = game.pour ? 0.35 : 0;
     ctx.save();
-    // the raised band, in two strokes: shadow, then the travelled surface
+    ctx.lineCap = 'round';
+
+    // the drop shadow that lifts the band off the bed
+    ctx.beginPath();
+    ctx.moveTo(ramp.p0.x + 5, ramp.p0.y + 9);
+    ctx.quadraticCurveTo(ramp.p1.x + 5, ramp.p1.y + 9, ramp.p2.x + 5, ramp.p2.y + 9);
+    ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+    ctx.lineWidth = 19;
+    ctx.stroke();
+
+    // the travelled surface
     ctx.beginPath();
     ctx.moveTo(ramp.p0.x, ramp.p0.y);
     ctx.quadraticCurveTo(ramp.p1.x, ramp.p1.y, ramp.p2.x, ramp.p2.y);
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(0,0,0,0.55)';
-    ctx.lineWidth = 17;
-    ctx.stroke();
     const g = ctx.createLinearGradient(ramp.p0.x, ramp.p0.y, ramp.p2.x, ramp.p2.y);
-    g.addColorStop(0, '#1b1f24');
-    g.addColorStop(0.5, '#2c333b');
-    g.addColorStop(1, '#3b444e');
+    g.addColorStop(0, '#3d454f');
+    g.addColorStop(0.45, '#4a545f');
+    g.addColorStop(1, '#5a6572');
     ctx.strokeStyle = g;
-    ctx.lineWidth = 13;
+    ctx.lineWidth = 15;
     ctx.stroke();
-    // rails
-    ctx.strokeStyle = `rgba(214,226,238,${0.35 + glow * 0.4})`;
-    ctx.lineWidth = 1.6;
+
+    // the hot centre line: this is where the ball runs
     ctx.beginPath();
-    ctx.moveTo(ramp.p0.x, ramp.p0.y - 7);
-    ctx.quadraticCurveTo(ramp.p1.x, ramp.p1.y - 7, ramp.p2.x, ramp.p2.y - 7);
+    ctx.moveTo(ramp.p0.x, ramp.p0.y);
+    ctx.quadraticCurveTo(ramp.p1.x, ramp.p1.y, ramp.p2.x, ramp.p2.y);
+    ctx.strokeStyle = `rgba(255,170,90,${0.16 + glow * 0.4 + lit})`;
+    ctx.lineWidth = 5;
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(12,15,18,0.9)';
-    ctx.beginPath();
-    ctx.moveTo(ramp.p0.x, ramp.p0.y + 7);
-    ctx.quadraticCurveTo(ramp.p1.x, ramp.p1.y + 7, ramp.p2.x, ramp.p2.y + 7);
-    ctx.stroke();
+
+    // the rails: bright brass on the inside, soot on the outside
+    for (const [off, color, width] of [[-8.5, 'rgba(240,214,160,0.85)', 2.2], [8.5, 'rgba(8,10,12,0.95)', 2.6]]) {
+      ctx.beginPath();
+      ctx.moveTo(ramp.p0.x, ramp.p0.y + off);
+      ctx.quadraticCurveTo(ramp.p1.x, ramp.p1.y + off, ramp.p2.x, ramp.p2.y + off);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+
     // the scoop mouth at the foot of the ramp
     ctx.beginPath();
-    ctx.ellipse(ramp.scoop.x, ramp.scoop.y, ramp.scoop.r, ramp.scoop.r * 0.86, 0, 0, TAU);
+    ctx.ellipse(ramp.scoop.x, ramp.scoop.y, ramp.scoop.r + 3, ramp.scoop.r + 1, 0, 0, TAU);
+    const collar = ctx.createLinearGradient(ramp.scoop.x - 20, ramp.scoop.y - 20, ramp.scoop.x + 20, ramp.scoop.y + 20);
+    collar.addColorStop(0, '#f0d9a8');
+    collar.addColorStop(0.5, '#c9973f');
+    collar.addColorStop(1, '#5a4014');
+    ctx.fillStyle = collar;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(ramp.scoop.x, ramp.scoop.y, ramp.scoop.r - 1, ramp.scoop.r - 3, 0, 0, TAU);
     ctx.fillStyle = '#050608';
     ctx.fill();
-    ctx.strokeStyle = `rgba(201,151,63,${0.6 + glow * 0.4})`;
-    ctx.lineWidth = 3;
-    ctx.stroke();
+    // an arrow in the mouth, pointing up the ramp
+    ctx.save();
+    ctx.translate(ramp.scoop.x, ramp.scoop.y);
+    const toP1 = Math.atan2(ramp.p1.y - ramp.p0.y, ramp.p1.x - ramp.p0.x);
+    ctx.rotate(toP1 + Math.PI / 2);
+    ctx.beginPath();
+    ctx.moveTo(0, -5);
+    ctx.lineTo(5, 4);
+    ctx.lineTo(-5, 4);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(255,190,120,${0.55 + glow * 0.4})`;
+    ctx.fill();
+    ctx.restore();
     ctx.restore();
   }
 }

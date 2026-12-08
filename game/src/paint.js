@@ -315,6 +315,29 @@ export function paintTable(ctx, rng) {
   arrow(404, 620, 0.2);
   arrow(876, 380, -0.12);
 
+  // the orbit rail: the lane's track over the top of the arc, painted so the launch path reads
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(ARC.cx, ARC.cy, ARC.r - 16, Math.PI * 0.02, Math.PI * 0.98);
+  ctx.strokeStyle = 'rgba(201,151,63,0.22)';
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(ARC.cx, ARC.cy, ARC.r - 16, Math.PI * 0.02, Math.PI * 0.98);
+  ctx.strokeStyle = 'rgba(240,214,160,0.3)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  for (let i = 0; i <= 10; i += 1) {
+    const a = Math.PI * (0.04 + i * 0.092);
+    const x = ARC.cx + Math.cos(a) * (ARC.r - 16);
+    const y = ARC.cy + Math.sin(a) * (ARC.r - 16);
+    ctx.beginPath();
+    ctx.arc(x, y, 1.8, 0, TAU);
+    ctx.fillStyle = 'rgba(240,214,160,0.35)';
+    ctx.fill();
+  }
+  ctx.restore();
+
   // ingot bank rail: a painted brass bed under the slugs
   ctx.beginPath();
   ctx.roundRect(INGOTS[0].x - 10, INGOTS[0].y + 8, INGOTS[4].x + INGOTS[4].w - INGOTS[0].x + 20, 36, 8);
@@ -379,6 +402,15 @@ export function paintTable(ctx, rng) {
     ctx.closePath();
     ctx.fill();
   }
+  ctx.restore();
+  // the drain, named, so a glance knows what the gap is
+  ctx.save();
+  ctx.font = '700 12px "Bahnschrift", "Arial Narrow", sans-serif';
+  ctx.letterSpacing = '4px';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(255,90,60,0.75)';
+  ctx.fillText('DRAIN', 640, 656);
   ctx.restore();
 
   // shooter lane bed and the plunger's tube
